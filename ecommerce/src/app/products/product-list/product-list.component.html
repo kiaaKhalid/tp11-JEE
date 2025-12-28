@@ -1,0 +1,45 @@
+<div class="container">
+    <h2>Gestion des Produits</h2>
+
+    <div class="actions">
+        <a routerLink="/products/add" class="btn btn-primary">
+            <i class="icon">+</i> Ajouter un produit
+        </a>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prix (MAD)</th>
+                <th>Stock</th>
+                <th>Catégorie</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let product of products">
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td class="price">{{ product.price | number:'1.2-2' }} MAD</td>
+                <td>
+                    <span [class.low-stock]="product.stock < 10">{{ product.stock }}</span>
+                </td>
+                <td>{{ product.category?.name || 'Non catégorisé' }}</td>
+                <td class="action-buttons">
+                    <a [routerLink]="['/products/edit', product.id]" class="btn btn-edit">
+                        Modifier
+                    </a>
+                    <button (click)="deleteProduct(product.id!)" class="btn btn-delete">
+                        Supprimer
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="products.length === 0" class="no-data">
+        Aucun produit trouvé
+    </div>
+</div>
