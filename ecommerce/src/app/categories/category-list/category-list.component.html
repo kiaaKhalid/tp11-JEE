@@ -1,0 +1,39 @@
+<div class="container">
+  <h2>Gestion des Catégories</h2>
+  
+  <div class="actions">
+    <a routerLink="/categories/add" class="btn btn-primary">
+      <i class="icon">+</i> Ajouter une catégorie
+    </a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categories">
+        <td>{{ category.id }}</td>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description }}</td>
+        <td class="action-buttons">
+          <a [routerLink]="['/categories/edit', category.id]" class="btn btn-edit">
+            Modifier
+          </a>
+          <button (click)="deleteCategory(category.id!)" class="btn btn-delete">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="categories.length === 0" class="no-data">
+    Aucune catégorie trouvée
+  </div>
+</div>
